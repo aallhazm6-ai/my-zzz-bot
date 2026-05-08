@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { background: #fff; color: #333; font-family: system-ui; margin:0; padding:0; direction: rtl; }
+        .header { background: #FFD700; padding: 20px; text-align: center; font-weight: bold; font-size: 24px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .nav { display: flex; justify-content: space-around; background: #f8f8f8; padding: 12px; border-bottom: 2px solid #FFD700; }
+        .nav-item { cursor: pointer; font-size: 14px; font-weight: bold; color: #555; }
+        .nav-item.active { color: #000; text-decoration: underline; }
+        .container { padding: 15px; }
+        .card { border: 1px solid #eee; border-radius: 15px; padding: 15px; margin-bottom: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: 0.2s; }
+        .btn-promo { background: #0088cc; color: #fff; }
+        .btn-buy { background: #28a745; color: #fff; }
+        .btn-profile { background: #FFD700; color: #000; }
+        .section { display: none; }
+        .active-section { display: block; }
+    </style>
+</head>
+<body>
+    <div class="header">موزو 🍌</div>
+    <div class="nav">
+        <div class="nav-item active" id="n-tasks" onclick="show('tasks')">المهمات</div>
+        <div class="nav-item" id="n-store" onclick="show('store')">المتجر</div>
+        <div class="nav-item" id="n-profile" onclick="show('profile')">ملفي</div>
+    </div>
+
+    <div class="container">
+        <div id="tasks" class="section active-section">
+            <div class="card">
+                <h3>👥 إحالة أصدقاء</h3>
+                <p>اكسب 3 موزات عن كل دعوة.</p>
+                <button class="btn btn-promo" onclick="invite()">نسخ رابط الدعوة</button>
+            </div>
+        </div>
+
+        <div id="store" class="section">
+            <div class="card">
+                <h3>📢 خدمات الترويج</h3>
+                <button class="btn btn-buy" onclick="send('srv_channel')">إضافة قناة (50 🍌)</button>
+                <button class="btn btn-buy" onclick="send('srv_bot')">إحالة بوت (100 🍌)</button>
+                <button class="btn btn-buy" onclick="send('srv_views')">100 مشاهدة (10 🍌)</button>
+            </div>
+            <div class="card">
+                <h3>🛠️ متجر الأدوات</h3>
+                <p>أداة سبام مكالمات</p>
+                <button class="btn btn-profile" onclick="send('buy_1')">شراء بـ 15 موزة</button>
+            </div>
+        </div>
+
+        <div id="profile" class="section">
+            <div class="card" style="text-align: center;">
+                <h2 id="uName">المستخدم</h2>
+                <p>1000 موزة = 1 دولار</p>
+                <button class="btn btn-promo" onclick="copyId()">نسخ الأيدي (ID)</button>
+                <button class="btn btn-profile" onclick="window.open('https://t.me/MarwanAlAsli')">تواصل للشحن ✅</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+        document.getElementById('uName').innerText = tg.initDataUnsafe.user.first_name;
+
+        function show(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active-section'));
+            document.getElementById(id).classList.add('active-section');
+        }
+
+        function send(data) {
+            tg.showConfirm("هل تريد تأكيد العملية؟", (ok) => {
+                if(ok) tg.sendData(data);
+            });
+        }
+
+        function invite() {
+            let id = tg.initDataUnsafe.user.id;
+            tg.showAlert("رابطك: https://t.me/اسم_بوتك?start=" + id);
+        }
+
+        function copyId() {
+            let id = tg.initDataUnsafe.user.id;
+            navigator.clipboard.writeText(id);
+            tg.showAlert("تم نسخ الأيدي بنجاح!");
+        }
+    </script>
+</body>
+  </html>
+  
